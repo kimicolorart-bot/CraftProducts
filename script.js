@@ -18,21 +18,35 @@
   ];
   const rounds = [
     ['full-tabby-flower', '黃花環與金冠虎斑'],
-    ['full-tuxedo', '叼著紫花的黑白貓'],
-    ['full-wreath', '花圈貓'],
-    ['full-point', '珍珠重點色貓'],
-    ['full-tabby-silver', '銀冠虎斑貓'],
-    ['full-calico-crown', '紅冠三花貓'],
+    ['full-calico-blue', '藍花三花貓'],
+    ['full-orange', '金冠橘白貓'],
     ['full-gray-flower', '花環裡的灰白貓'],
     ['full-gray-crown', '紅冠灰貓'],
-    ['full-calico-blue', '藍花三花貓'],
-    ['full-orange', '金冠橘白貓']
+    ['full-tabby-silver', '銀冠虎斑貓']
   ];
-  const card = ([f, t]) => `<figure><img src="assets/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`;
+  // 設計稿疊在情境照上：[設計稿, 情境照, 名稱, 調整說明, 設計稿位置]
+  const looks = [
+    ['tuxedo', 'full-tuxedo', '叼花黑白貓', '桃紅花改成紫花，紅領結換成藍色，搭配紅色布面。', 'tl'],
+    ['pineapple', 'full-wreath', '鳳梨貓', '黃色毛邊改用立體繡線，繞著臉繡成一圈。', 'br'],
+    ['point', 'full-point', '珍珠重點色貓', '金色項鍊換成真的珠飾，皇冠也加上珍珠。', 'br'],
+    ['calico', 'full-calico-crown', '紅冠三花貓', '鈴鐺項圈改成一排珍珠，搭配深藍布面。', 'br']
+  ];
+  const drafts = [
+    ['draft-orange', '金冠橘虎斑'],
+    ['draft-clover', '幸運草貓'],
+    ['draft-gray', '金冠灰虎斑'],
+    ['draft-mandarin', '橘子貓'],
+    ['draft-fish', '小魚眼鏡貓'],
+    ['draft-bw', '紅項圈黑白貓'],
+    ['draft-ginger', '橘白貓']
+  ];
+  const card = ([f, t]) => `<figure><img src="assets/${f}.${f.startsWith('draft-') ? 'png' : 'jpg'}" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`;
   const fill = (id, list) => { document.getElementById(id).innerHTML = list.map(card).join(''); };
   fill('real', real);
   fill('mock', mock);
   fill('rounds', rounds);
+  fill('drafts', drafts);
+  document.getElementById('looks').innerHTML = looks.map(([f, p, t, n, at]) => `<figure><div><img src="assets/${p}.jpg" alt="${t}刺繡項鍊，完整配戴樣貌" loading="lazy"><img class="${at}" src="assets/draft-${f}.png" alt="${t}設計稿" loading="lazy"></div><figcaption><b>${t}</b>${n}</figcaption></figure>`).join('');
 
   const box = document.getElementById('box');
   const big = document.getElementById('big');
@@ -40,7 +54,8 @@
   const open = img => {
     big.src = img.src;
     big.alt = img.alt;
-    cap.textContent = img.closest('figure').querySelector('figcaption').textContent;
+    big.classList.toggle('sketch', img.src.includes('draft-'));
+    cap.textContent = img.closest('figure').querySelector('figcaption').innerText;
     box.showModal();
   };
   document.querySelectorAll('figure img').forEach(img => {
